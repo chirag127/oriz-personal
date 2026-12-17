@@ -5,7 +5,7 @@ import Footer from '@chirag127/oriz-shell/Footer.astro';
 import Header from '@chirag127/oriz-shell/Header.astro';
 
 interface Props { title?: string; description?: string }
-const { title = 'Personal', description = 'ORIZ personal hub. Coming soon.' } = Astro.props;
+const { title = 'Personal', description = 'ORIZ personal category: personal sites and pages.' } = Astro.props;
 const nav = [
   { label: 'Personal', href: '/personal/' },
   { label: 'All tools', href: '/tools/' },
@@ -15,5 +15,5 @@ const nav = [
 <Base title={title} description={description} siteName="ORIZ Personal" siteUrl="https://oriz.in" jsonLd={[]}>
   <Header slot="header" name="ORIZ Personal" homeHref="/personal/" section="Personal" nav={nav} />
   <slot />
-  <Footer slot="footer" name="ORIZ Personal" blurb="Personal tools. Coming soon." sectionTitle="Personal" links={nav} toolsTitle="Tools" tools={[]} more={[]} credit="MIT open source." />
+  <Footer slot="footer" name="ORIZ Personal" blurb="Personal sites and pages on Oriz." sectionTitle="Personal" links={nav} toolsTitle="Tools" tools={[]} more={[]} credit="AGPL-3.0-or-later open source." />
 </Base>
