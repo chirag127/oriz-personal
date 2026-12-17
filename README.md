@@ -6,4 +6,4 @@ This repo is a placeholder. Pages and tools will be added later.
 
 ## License
 
-See the license file in the repo once added.
+AGPL-3.0-or-later. See [LICENSE](LICENSE).
