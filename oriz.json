@@ -3,14 +3,14 @@
   "name": "Personal",
   "path": "/personal/",
   "category": "personal",
-  "description": "ORIZ personal category. Coming soon.",
+  "description": "ORIZ personal category: Chirag Singhal's personal site at /me/.",
   "status": "live",
   "icon": "folder",
   "items": [
     {
-      "name": ".gitkeep",
-      "path": "/personal/.gitkeep/",
-      "status": "planned"
+      "name": "Me",
+      "path": "/me/",
+      "status": "live"
     }
   ]
 }

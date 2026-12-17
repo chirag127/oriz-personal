@@ -1,0 +1,3 @@
+[submodule "subs/oriz-personal-me"]
+	path = subs/oriz-personal-me
+	url = https://github.com/chirag127/oriz-personal-me.git
