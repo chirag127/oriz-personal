@@ -1,19 +1,23 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { UserIcon } from 'lucide-react';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const cards = [
+  {
+    title: 'Me',
+    href: 'https://chirag127.com/',
+    description: 'Chirag Singhal: work, a media library and life stats.',
+    icon: UserIcon,
+    arrow: true,
+  },
+];
 ---
 
-<BaseLayout title="Personal" description="ORIZ personal category: Chirag Singhal's personal site and more.">
-  <main class="mx-auto w-full max-w-4xl px-4 py-8">
-    <h1 class="text-3xl font-bold tracking-tight">Personal</h1>
-    <p class="mt-2 text-lg text-muted-foreground">Personal sites and pages on Oriz.</p>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-      <li>
-        <a class="block rounded-lg border p-5 hover:bg-muted" href="/me/">
-          <span class="text-lg font-semibold">Me</span>
-          <span class="mt-1 block text-sm text-muted-foreground">Chirag Singhal: work, a media library and life stats.</span>
-        </a>
-      </li>
-    </ul>
-    <p class="mt-8"><a class="underline underline-offset-4" href="/">Back to Oriz home</a></p>
-  </main>
+<BaseLayout title="Personal | Oriz" description="ORIZ personal category: Chirag Singhal's personal site and more.">
+  <h1 class="text-3xl font-bold tracking-tight">Personal</h1>
+  <p class="mt-2 text-lg text-muted-foreground">Personal sites and pages on Oriz.</p>
+  <div class="mt-6">
+    <CardGrid items={cards} cols={2} label="Personal sites" />
+  </div>
 </BaseLayout>

@@ -1,19 +1,53 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
 
-interface Props { title?: string; description?: string }
-const { title = 'Personal', description = 'ORIZ personal category: personal sites and pages.' } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Personal | Oriz', description = 'ORIZ personal category: personal sites and pages.' } = Astro.props;
+// The Me site lives at chirag127.com (oriz.in/me/* 301s there), so link it directly.
+const ME = 'https://chirag127.com';
 const nav = [
   { label: 'Personal', href: '/personal/' },
-  { label: 'All tools', href: '/tools/' },
+  { label: 'Me', href: `${ME}/` },
 ];
+const tools = [{ label: 'All tools', href: '/tools/' }];
+const meLinks = [
+  { label: 'Home', href: `${ME}/` },
+  { label: 'Work', href: `${ME}/work/` },
+  { label: 'Library', href: `${ME}/library/` },
+  { label: 'About', href: `${ME}/profile/` },
+  { label: 'Now', href: `${ME}/now/` },
+  { label: 'Connect', href: `${ME}/connect/` },
+];
+// The site is built at / and served under /personal/ (ORIZ_PATH_PREFIX), so add the prefix for current-page marks.
+const prefix = (process.env.ORIZ_PATH_PREFIX ?? '').replace(/^\/+|\/+$/g, '');
+const path = Astro.url.pathname;
+const currentPath = prefix && !path.startsWith(`/${prefix}/`) ? `/${prefix}${path}` : path;
 ---
 
-<Base title={title} description={description} siteName="ORIZ Personal" siteUrl="https://oriz.in" jsonLd={[]}>
-  <Header slot="header" name="ORIZ Personal" homeHref="/personal/" section="Personal" nav={nav} />
+<PageFrame
+  title={title}
+  description={description}
+  siteName="Oriz Personal"
+  siteUrl="https://oriz.in"
+  header={{ name: 'Oriz Personal', homeHref: '/personal/', section: 'Personal', nav, tools, currentPath }}
+  sidebar={{
+    items: [{ label: 'Overview', href: '/personal/' }],
+    groups: [{ label: 'Me (chirag127.com)', items: meLinks }],
+    currentPath,
+  }}
+  footer={{
+    name: 'Oriz Personal',
+    blurb: 'Personal sites and pages on Oriz.',
+    sectionTitle: 'Personal',
+    links: nav,
+    toolsTitle: 'Me',
+    tools: meLinks.slice(1),
+    more: tools,
+  }}
+>
   <slot />
-  <Footer slot="footer" name="ORIZ Personal" blurb="Personal sites and pages on Oriz." sectionTitle="Personal" links={nav} toolsTitle="Tools" tools={[]} more={[]} credit="AGPL-3.0-or-later open source." />
-</Base>
+</PageFrame>
