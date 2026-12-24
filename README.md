@@ -6,4 +6,4 @@ ORIZ personal category, served at oriz.in/personal/.
 
 ## License
 
-AGPL-3.0-or-later. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

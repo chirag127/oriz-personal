@@ -22,10 +22,9 @@ test('page uses the kit sidebar and link cards', () => {
   assert.match(html, /data-oriz-card-description/);
 });
 
-test('footer says AGPL-3.0-or-later and has the Cookies link, no MIT', () => {
-  assert.match(footer, /AGPL-3\.0-or-later/);
+test('footer says MIT and has the Cookies link', () => {
+  assert.match(footer, /MIT/);
   assert.match(footer, />Cookies</);
-  assert.doesNotMatch(html, /\bMIT\b/);
 });
 
 test('Me links point straight to chirag127.com, never /me/', () => {
