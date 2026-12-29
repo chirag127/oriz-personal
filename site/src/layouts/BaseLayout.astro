@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
 
 interface Props {
   title?: string;
@@ -33,13 +33,22 @@ const currentPath = prefix && !path.startsWith(`/${prefix}/`) ? `/${prefix}${pat
   description={description}
   siteName="Oriz Personal"
   siteUrl="https://oriz.in"
-  header={{ name: 'Oriz Personal', homeHref: '/personal/', section: 'Personal', nav, tools, currentPath }}
+  header={{ name: 'Oriz Personal', homeHref: '/personal/', nav, tools, currentPath }}
   sidebar={{
     items: [{ label: 'Overview', href: '/personal/' }],
     groups: [{ label: 'Me (chirag127.com)', items: meLinks }],
     currentPath,
   }}
   footer={{
+    copyright: 'Open source under ',
+    license: 'MIT',
+    home: { label: 'Oriz home', href: '/' },
+    legal: [
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ],
+    sourceHref: 'https://github.com/chirag127/oriz-personal',
     name: 'Oriz Personal',
     blurb: 'Personal sites and pages on Oriz.',
     sectionTitle: 'Personal',
